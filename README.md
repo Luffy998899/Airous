@@ -1,60 +1,66 @@
 # AIM Trust Website Clone
 
-A static mirror of [aimindiatrust.org](https://aimindiatrust.org/) — the AIM India Trust nonprofit website. This clone includes all pages, images, styles, scripts, PDFs, and videos from the original site.
-
-## What's Included
-
-- **Homepage** with image sliders, advisor profiles, and program highlights
-- **All navigation pages**: Who We Are, What We Do, Our Impact, Reports & Publications, Contact Us, and more
-- **233+ images** from the original site
-- **Videos and PDFs** (annual reports, brochures, program documents)
-- **Full styling** — Bootstrap theme, fonts, carousels, and gallery plugins
+A fully functional static clone of [aimindiatrust.org](https://aimindiatrust.org/) with all styling, animations, images, and navigation working locally.
 
 ## Quick Start
-
-### View the site locally
 
 ```bash
 ./serve.sh
 ```
 
-Then open **http://localhost:8080** in your browser.
+Open **http://localhost:8080** in your browser.
 
-### Re-download from the live site
+## What's Included
+
+- **37 HTML pages** — homepage, all program pages, advisory board profiles, reports, contact
+- **38 CSS + 31 JS files** — full theme, Bootstrap, animations (WOW.js), sliders (Smart Slider 3), carousels (Owl Carousel)
+- **233+ images**, PDFs, and videos
+- **Responsive design** — works on desktop and mobile (Bootstrap grid + media queries)
+- **Animations** — scroll fade-ins (WOW.js), image slider transitions, preloader
+
+## Full Rebuild
+
+To re-download everything from the live site:
 
 ```bash
 ./mirror.sh
 ```
 
-## Site Structure
+This runs three steps:
+1. Mirror all media files (images, PDFs, videos, fonts)
+2. Download fresh HTML pages with correct navigation links
+3. Download CSS/JS assets and fix all paths for local serving
+
+## Project Structure
 
 ```
-aim-trust-site/
-└── aimindiatrust.org/
-    ├── index.html              # Homepage
-    ├── who-we-are/             # About pages
-    ├── what-we-do/             # Programs
-    ├── our-impact/             # Impact stories
-    ├── contact-us/             # Contact page
-    ├── our-advisory-board/     # Advisor profiles
-    └── wp-content/
-        ├── uploads/            # All images, PDFs, videos
-        ├── themes/             # Site theme CSS/JS
-        └── plugins/            # Slider, gallery plugins
+├── serve.sh              # Start local server
+├── server.py             # Python server with proper MIME types
+├── mirror.sh             # Full rebuild pipeline
+├── redownload-pages.py   # Download HTML from live site
+├── fix-assets.py         # Download CSS/JS and fix paths
+└── aim-trust-site/
+    └── aimindiatrust.org/
+        ├── index.html
+        ├── who-we-are/
+        ├── what-we-do/
+        ├── our-advisory-board/
+        ├── contact-us/
+        └── wp-content/uploads/   # All media
 ```
 
-## Pages Mirrored
+## Pages
 
 | Section | Pages |
 |---------|-------|
-| Who We Are | AIM Profile, Our Mission, Objectives & Values, Core Team, Advisory Board |
-| What We Do | Integrated Child Development, Health & Nutrition, Adolescent Girls, Livelihood, Climate Change, Constitutional Values, DLC, Hello Bitiya Manch |
-| Our Impact | All thematic impact pages |
-| Reports | Annual Reports, Audit Reports, FCRA, Brochures, Newsletters, Video Bytes |
-| Contact | Contact Us |
+| About | Homepage, Vision & Mission, Who We Are, Core Team, Objectives, Advisory Board |
+| Programs | Child Development, Health & Nutrition, Adolescent Girls, DLC, Hello Bitiya, Climate Change, Constitutional Values, Livelihood |
+| Resources | Annual Reports, Audit Reports, FCRA, Brochures, Newsletters, Videos |
+| Contact | Contact Us + 7 advisor profile pages |
 
-## Notes
+## Technical Notes
 
-- This is a **static snapshot** — forms and dynamic WordPress features won't work offline.
-- External links (social media, feeds) still point to the original domain.
-- To update content, re-run `./mirror.sh`.
+- Uses a custom Python server (`server.py`) for correct MIME types and directory routing
+- All internal links use relative paths for offline browsing
+- WordPress forms and AJAX features won't work offline (static snapshot)
+- External links (social media, feeds) still point to the original domain
